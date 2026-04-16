@@ -622,7 +622,7 @@ def _process_one_index(
             data = json.loads(query_file.read_text(encoding="utf-8"))
             # External index is 1-indexed; convert to internal 0-indexed when accessing JSON list
             if isinstance(data, list) and len(data) >= current_index:
-                rubric = data[current_index - 1].get("rubric", "")
+                rubric = data[current_index - 1].get("reference", "")
         except Exception:
             pass
 
